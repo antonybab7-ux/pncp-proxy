@@ -13,7 +13,12 @@ const PERMITIDOS = (process.env.ORIGENS || 'https://busca-pncp.pages.dev')
   .split(',').map(s => s.trim()).filter(Boolean);
 
 const HOST = 'pncp.gov.br';
-const ROTAS = { '/consulta/': '/api/consulta/', '/pncp/': '/api/pncp/' };
+const ROTAS = {
+  '/consulta/': '/api/consulta/',   // API oficial de consulta
+  '/pncp/': '/api/pncp/',           // itens e arquivos de uma compra
+  '/busca/': '/api/search/',        // busca por texto usada pelo portal
+  '/pncp-api/': '/pncp-api/',       // caminho antigo de documentos
+};
 
 const cache = new Map();
 const TTL = 5 * 60 * 1000;
